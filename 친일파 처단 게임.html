@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>친일파 처단 작전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--paper:#f4ead3;--paper2:#ebdcb9;--ink:#2a1d12;--muted:#7a6650;--red:#b3261e;--blue:#1d3c78;--gold:#d8a837;--green:#2e7d4f;--night:#0e1525;--night2:#18223a;--line:#cdb88f}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--paper);color:var(--ink);transition:background .6s,color .6s;min-height:100%}
+body.night{background:var(--night);color:#e9e2cf}
+.serif{font-family:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif}
+button{font:inherit;cursor:pointer;border:none;border-radius:14px;padding:12px 18px;background:var(--paper2);color:var(--ink);font-weight:700;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--red);color:#fff;box-shadow:0 4px 0 #7d1a14}
+button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #7d1a14}
+button.blue{background:var(--blue);color:#fff;box-shadow:0 4px 0 #10234a}
+button.ghost{background:transparent;border:2px solid var(--line)}
+body.night button.ghost{border-color:#3a4766;color:#e9e2cf}
+button.big{font-size:1.3rem;padding:16px 26px}
+button.small{padding:6px 10px;font-size:.85rem;border-radius:10px}
+button[data-armed]{background:#f0a400!important;color:#000!important}
+input{font:inherit;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:#fffaf0;width:100%;font-size:1.2rem}
+.wrap{max-width:1400px;margin:0 auto;padding:16px}
+.center{text-align:center}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.muted{color:var(--muted)}
+body.night .muted{color:#9aa3b8}
+.card{background:#fffaf0;border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.06)}
+body.night .card{background:var(--night2);border-color:#2d3a58}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:30px;z-index:99;font-weight:700;max-width:90vw}
+
+/* 홈 */
+.home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;background:radial-gradient(circle at 50% 20%,#fff6df,var(--paper))}
+.home h1{font-size:clamp(2.2rem,6vw,4rem);margin:0;letter-spacing:-1px}
+.home .sub{font-size:1.1rem;color:var(--muted)}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;width:min(640px,100%)}
+.choice button{padding:28px 18px;font-size:1.35rem;line-height:1.5}
+.choice button small{display:block;font-weight:400;font-size:.9rem;opacity:.85}
+.flag{font-size:3.2rem}
+
+/* 선생님 */
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 16px;background:var(--ink);color:#f4ead3}
+.topbar .title{font-weight:800;font-size:1.2rem}
+.topbar .pill{background:rgba(255,255,255,.12);padding:6px 12px;border-radius:20px;font-weight:700}
+.topbar button{background:rgba(255,255,255,.12);color:#f4ead3;padding:8px 12px;font-size:.9rem}
+.topbar .codebig{font-size:1.5rem;letter-spacing:4px;color:var(--gold)}
+.hostgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:16px}
+@media (max-width:900px){.hostgrid{grid-template-columns:1fr}}
+.stage{min-height:420px;display:flex;flex-direction:column;gap:14px}
+.stage h2{font-size:clamp(1.8rem,3.2vw,2.8rem);margin:0}
+.phasebig{font-size:clamp(2.2rem,5vw,4rem);font-weight:900;margin:6px 0}
+.msgs{display:flex;flex-direction:column;gap:10px}
+.msg{padding:14px 16px;border-radius:14px;font-size:clamp(1.05rem,1.7vw,1.5rem);font-weight:700;background:var(--paper2);line-height:1.45}
+body.night .msg{background:#222d47}
+.msg.good{background:#dcefdc;color:#123d22}
+.msg.bad{background:#f6d7d3;color:#5b120d}
+.msg.hint{background:#fff0b8;color:#5a4300;border:2px dashed #d2a400}
+.join-info{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.code{font-size:clamp(3rem,8vw,6rem);font-weight:900;letter-spacing:10px;color:var(--red);line-height:1}
+.url{font-size:1.15rem;font-weight:700;word-break:break-all;background:var(--paper2);padding:6px 10px;border-radius:8px}
+.label{font-size:.9rem;color:var(--muted);margin-top:8px}
+#qr{background:#fff;padding:10px;border-radius:12px;cursor:pointer;text-align:center}
+#qr svg{display:block}
+.qrhint{font-size:.8rem;color:#777;margin-top:4px}
+.qrwarn{width:190px;font-weight:700;color:var(--red);font-size:.9rem;line-height:1.5;padding:10px 0}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.cfgrow{display:flex;align-items:center;gap:8px;background:var(--paper2);padding:8px 10px;border-radius:12px;font-weight:700}
+.cfgrow .n{min-width:28px;text-align:center;font-size:1.2rem}
+.cfgrow .spacer{flex:1}
+.toggle{padding:6px 12px;border-radius:20px;background:#d9c9a5}
+.toggle.on{background:var(--blue);color:#fff}
+.warn{color:var(--red);font-weight:700}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;align-content:start}
+.tile{position:relative;background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-weight:800;font-size:1.05rem;min-height:66px}
+body.night .tile{background:var(--night2);border-color:#2d3a58}
+.tile small{display:block;font-weight:600;font-size:.78rem;margin-top:3px;color:var(--muted)}
+body.night .tile small{color:#9aa3b8}
+.tile.dead{opacity:.5;text-decoration:line-through;background:#ddd}
+body.night .tile.dead{background:#111}
+.tile.dead small{text-decoration:none}
+.tile .dot{position:absolute;top:6px;left:6px;width:9px;height:9px;border-radius:50%;background:#3bb36b}
+.tile.off .dot{background:#bbb}
+.tile .x{position:absolute;top:2px;right:2px;padding:2px 7px;background:transparent;font-size:.9rem}
+.tile.jp{border-color:var(--red)}
+.badge{display:inline-block;font-size:.75rem;padding:2px 6px;border-radius:8px;background:var(--gold);color:#000;margin:2px}
+.progress{height:26px;background:rgba(0,0,0,.12);border-radius:20px;overflow:hidden}
+body.night .progress{background:#24304d}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),#f1cf6b);transition:width .4s}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{flex:1;min-width:160px;padding:10px 14px;border-radius:14px;background:var(--paper2);font-weight:800}
+body.night .stat{background:#222d47}
+.stat b{font-size:1.6rem}
+.mission{border:3px solid var(--red);background:#fff4ef;border-radius:18px;padding:16px}
+.mission .t{font-size:clamp(1.2rem,2vw,1.8rem);font-weight:900;line-height:1.4}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.bar .nm{width:110px;text-align:right;flex-shrink:0}
+.bar .bf{height:28px;background:var(--red);border-radius:8px;min-width:6px;transition:width .5s}
+.timer{font-size:2.6rem;font-weight:900;font-variant-numeric:tabular-nums}
+.winner{padding:30px;border-radius:24px;text-align:center;color:#fff}
+.winner.kr{background:linear-gradient(135deg,#1d3c78,#b3261e)}
+.winner.jp{background:linear-gradient(135deg,#2a1d12,#5d4a3a)}
+.winner h1{font-size:clamp(2rem,5vw,3.6rem);margin:6px 0}
+.rolelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.rolelist div{background:var(--paper2);border-radius:10px;padding:8px 10px;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{max-width:760px;max-height:88vh;overflow:auto;color:var(--ink);background:#fffaf0}
+.modal h3{margin:.6em 0 .3em}
+
+/* 학생 */
+.sbar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--ink);color:#f4ead3;position:sticky;top:0;z-index:5}
+.sbar .nm{font-weight:800}
+.sbar .conn{width:10px;height:10px;border-radius:50%;background:#3bb36b}
+.sbar .conn.off{background:#e14b3b;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.sbar button{background:rgba(255,255,255,.14);color:#f4ead3;padding:8px 12px;font-size:.9rem}
+.sbody{max-width:900px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.sbody h2{margin:0;font-size:1.6rem}
+.rolecard{border-radius:24px;padding:24px;text-align:center;background:linear-gradient(160deg,#fffaf0,#efe0bd);border:3px solid var(--line);min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.rolecard.jp{background:linear-gradient(160deg,#3a2a20,#160f0b);color:#f6e7d0;border-color:#7d1a14}
+.rolecard.kr{background:linear-gradient(160deg,#eaf0ff,#cddaf7);border-color:var(--blue)}
+.rolecard .ic{font-size:4.5rem;line-height:1}
+.rolecard .rn{font-size:2.2rem;font-weight:900}
+.rolecard .rd{font-size:1.05rem;line-height:1.6;max-width:560px}
+.rolecard.cover{cursor:pointer;background:repeating-linear-gradient(45deg,#e8d9b5,#e8d9b5 14px,#efe3c4 14px,#efe3c4 28px)}
+.targets{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.targets button{padding:18px 8px;font-size:1.15rem;background:#fffaf0;border:3px solid var(--line);box-shadow:0 3px 0 rgba(0,0,0,.1)}
+body.night .targets button{background:var(--night2);color:#e9e2cf;border-color:#2d3a58}
+.targets button.sel{background:var(--red)!important;color:#fff!important;border-color:#7d1a14!important}
+.targets button.abst{background:#e5e1d8}
+.notice{padding:14px;border-radius:14px;background:var(--paper2);font-weight:700;line-height:1.5}
+body.night .notice{background:#222d47}
+.notice.secret{background:#3a2a20;color:#f6e7d0;border:2px dashed #b3261e}
+.result{font-size:1.4rem;font-weight:900;padding:16px;border-radius:16px;text-align:center}
+.result.yes{background:#f6d7d3;color:#5b120d}
+.result.no{background:#dcefdc;color:#123d22}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--paper2);padding:6px 10px;border-radius:20px;font-weight:700}
+body.night .chip{background:#222d47}
+.chip.dead{opacity:.5;text-decoration:line-through}
+details summary{cursor:pointer;font-weight:800}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* 내장 QR 코드 생성기 (바이트 모드, 오류정정 M) - 외부 라이브러리 없이 동작 */
+(function (root) {
+  'use strict';
+  const ECC = { // [오류정정 블록당 코드워드 수], [블록 수]  (인덱스 = 버전)
+    L: [[-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+      [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25], 1],
+    M: [[-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+      [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49], 0]
+  };
+
+  function gfMul(x, y) {
+    let z = 0;
+    for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; }
+    return z & 0xFF;
+  }
+  function rsDivisor(degree) {
+    const r = new Array(degree).fill(0); r[degree - 1] = 1; let root = 1;
+    for (let i = 0; i < degree; i++) {
+      for (let j = 0; j < r.length; j++) { r[j] = gfMul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; }
+      root = gfMul(root, 0x02);
+    }
+    return r;
+  }
+  function rsRemainder(data, div) {
+    const r = div.map(() => 0);
+    for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= gfMul(c, f); }); }
+    return r;
+  }
+  function rawModules(ver) {
+    let r = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) { const n = Math.floor(ver / 7) + 2; r -= (25 * n - 10) * n - 55; if (ver >= 7) r -= 36; }
+    return r;
+  }
+  function dataCodewords(ver, e) { return Math.floor(rawModules(ver) / 8) - e[0][ver] * e[1][ver]; }
+  function alignPos(ver) {
+    if (ver === 1) return [];
+    const n = Math.floor(ver / 7) + 2; const size = ver * 4 + 17;
+    const step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2;
+    const res = [6];
+    for (let p = size - 7; res.length < n; p -= step) res.splice(1, 0, p);
+    return res;
+  }
+
+  function make(text, level) {
+    const e = ECC[level || 'M'];
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let ver = 1;
+    for (; ver <= 40; ver++) {
+      const used = 4 + (ver < 10 ? 8 : 16) + bytes.length * 8;
+      if (used <= dataCodewords(ver, e) * 8) break;
+    }
+    if (ver > 40) throw new Error('QR에 담기에는 너무 긴 주소예요');
+    const bits = [];
+    const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1); };
+    put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach((b) => put(b, 8));
+    const cap = dataCodewords(ver, e) * 8;
+    put(0, Math.min(4, cap - bits.length));
+    put(0, (8 - (bits.length % 8)) % 8);
+    for (let pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    const data = [];
+    for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+
+    // 오류정정 + 인터리브
+    const nb = e[1][ver]; const eccLen = e[0][ver]; const raw = Math.floor(rawModules(ver) / 8);
+    const nShort = nb - (raw % nb); const shortLen = Math.floor(raw / nb);
+    const div = rsDivisor(eccLen); const blocks = []; let k = 0;
+    for (let i = 0; i < nb; i++) {
+      const dat = data.slice(k, k + shortLen - eccLen + (i < nShort ? 0 : 1)); k += dat.length;
+      const ecc = rsRemainder(dat, div);
+      if (i < nShort) dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    const cw = [];
+    for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - eccLen || j >= nShort) cw.push(b[i]); });
+
+    const size = ver * 4 + 17;
+    const mod = []; const fn = [];
+    for (let y = 0; y < size; y++) { mod.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+    const setF = (x, y, d) => { mod[y][x] = d; fn[y][x] = true; };
+    for (let i = 0; i < size; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+    const finder = (cx, cy) => {
+      for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+        const d = Math.max(Math.abs(dx), Math.abs(dy)); const x = cx + dx; const y = cy + dy;
+        if (x >= 0 && x < size && y >= 0 && y < size) setF(x, y, d !== 2 && d !== 4);
+      }
+    };
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    const ap = alignPos(ver); const na = ap.length;
+    for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) setF(ap[i] + dx, ap[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+    }
+    const formatBits = (mask) => {
+      const d = (e[2] << 3) | mask; let r = d;
+      for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = ((d << 10) | r) ^ 0x5412; const bit = (i) => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) setF(8, i, bit(i));
+      setF(8, 7, bit(6)); setF(8, 8, bit(7)); setF(7, 8, bit(8));
+      for (let i = 9; i < 15; i++) setF(14 - i, 8, bit(i));
+      for (let i = 0; i < 8; i++) setF(size - 1 - i, 8, bit(i));
+      for (let i = 8; i < 15; i++) setF(8, size - 15 + i, bit(i));
+      setF(8, size - 8, true);
+    };
+    formatBits(0);
+    if (ver >= 7) {
+      let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+      const b = (ver << 12) | r;
+      for (let i = 0; i < 18; i++) { const d = ((b >>> i) & 1) === 1; const a = size - 11 + (i % 3); const c = Math.floor(i / 3); setF(a, c, d); setF(c, a, d); }
+    }
+    // 데이터 배치
+    let idx = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) {
+        const x = right - j; const up = ((right + 1) & 2) === 0; const y = up ? size - 1 - v : v;
+        if (!fn[y][x] && idx < cw.length * 8) { mod[y][x] = ((cw[idx >>> 3] >>> (7 - (idx & 7))) & 1) === 1; idx++; }
+      }
+    }
+    const maskFn = [
+      (x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+      (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => ((x * y) % 2) + ((x * y) % 3) === 0,
+      (x, y) => (((x * y) % 2) + ((x * y) % 3)) % 2 === 0, (x, y) => (((x + y) % 2) + ((x * y) % 3)) % 2 === 0
+    ];
+    const applyMask = (m) => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!fn[y][x] && maskFn[m](x, y)) mod[y][x] = !mod[y][x]; };
+    const penalty = () => {
+      let p = 0; let dark = 0;
+      const line = (get) => {
+        for (let a = 0; a < size; a++) {
+          let run = 1;
+          for (let b = 1; b <= size; b++) {
+            if (b < size && get(a, b) === get(a, b - 1)) run++;
+            else { if (run >= 5) p += 3 + run - 5; run = 1; }
+          }
+          for (let b = 0; b + 7 <= size; b++) {
+            const pat = [1, 0, 1, 1, 1, 0, 1].every((v, i) => get(a, b + i) === !!v);
+            if (!pat) continue;
+            const before = b >= 4 && [1, 2, 3, 4].every((i) => !get(a, b - i));
+            const after = b + 11 <= size && [7, 8, 9, 10].every((i) => !get(a, b + i));
+            if (before || after) p += 40;
+          }
+        }
+      };
+      line((a, b) => mod[a][b]); line((a, b) => mod[b][a]);
+      for (let y = 0; y < size - 1; y++) for (let x = 0; x < size - 1; x++) {
+        const c = mod[y][x]; if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) p += 3;
+      }
+      mod.forEach((r) => r.forEach((c) => { if (c) dark++; }));
+      const total = size * size;
+      p += (Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1) * 10;
+      return p;
+    };
+    let best = 0; let bestP = Infinity;
+    for (let m = 0; m < 8; m++) { applyMask(m); formatBits(m); const pp = penalty(); if (pp < bestP) { bestP = pp; best = m; } applyMask(m); }
+    applyMask(best); formatBits(best);
+    return { size, modules: mod, version: ver };
+  }
+
+  function toSVG(text, px) {
+    const q = make(text, 'M'); const n = q.size + 8; let d = '';
+    for (let y = 0; y < q.size; y++) for (let x = 0; x < q.size; x++) if (q.modules[y][x]) d += `M${x + 4},${y + 4}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" width="${px}" height="${px}" shape-rendering="crispEdges"><rect width="${n}" height="${n}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  }
+
+  const api = { make, toSVG };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.QR = api;
+})(this);
+
+</script>
+<script>
+/* 친일파 처단 작전 - 게임 규칙 엔진 (선생님 기기에서만 실행) */
+(function (root) {
+  'use strict';
+
+  let rng = Math.random;
+  function setRng(f) { rng = f; }
+  function pick(arr) { return arr[Math.floor(rng() * arr.length)]; }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  const ROLES = {
+    ito: {
+      name: '이토 히로부미', team: 'jp', icon: '🎩',
+      desc: '일본의 정치가로 조선을 일본의 식민지로 만든 주역. 친일파들이 당신을 지켜 줍니다. 밤에는 친일파 동료들과 함께 암살할 사람을 고릅니다. 당신이 안중근의 저격이나 재판으로 쓰러지면 친일파 한 명이 함께 정체가 밝혀져 탈락합니다!'
+    },
+    jp: {
+      name: '친일파', team: 'jp', icon: '🗡️',
+      desc: '이토 히로부미의 부하. 이토 히로부미를 보호하면서 무고한 대한제국 백성들을 제거하는 것이 임무입니다. 밤에는 동료들과 암살할 사람을 고르고, 낮에는 선생님 화면의 미션을 수행하세요. 미션에 실패하면 다음 날 친일파에 대한 힌트가 공개됩니다!'
+    },
+    kimgu: {
+      name: '김구', team: 'kr', icon: '🎖️',
+      desc: '독립운동가. 한인애국단의 수장입니다. 낮에 신분을 밝히면 그때부터 투표권이 3표가 됩니다. 단, 신분을 밝힌 그날 밤에는 의원도 지켜 줄 수 없어 친일파에게 암살당할 수 있으니 각오하세요!'
+    },
+    ahn: {
+      name: '안중근', team: 'kr', icon: '🎯',
+      desc: '독립운동가. 밤마다 친일파로 의심되는 사람을 한 명 저격할 수 있습니다. 친일파가 맞으면 명중! 무고한 백성이면 총알이 빗나갑니다.'
+    },
+    yoon: {
+      name: '윤봉길', team: 'kr', icon: '💣',
+      desc: '독립운동가. 물병 폭탄을 가지고 있습니다. 재판에서 친일파로 몰려 처형되면 한 명을 지목해 폭탄을 터뜨려 함께 탈락시킵니다. 단, 지목한 사람이 무고한 백성이어도 탈락합니다.'
+    },
+    kimjj: {
+      name: '김좌진', team: 'kr', icon: '👊',
+      desc: '독립군 장군. 게임 중 딱 한 번, 낮에 열받으면 아무나 한 명을 골라 두들겨 패서 그날 재판 투표에 참여하지 못하게 만듭니다. 단, 무고한 백성이어도 적용됩니다.'
+    },
+    spy: {
+      name: '밀정', team: 'kr', icon: '🕵️',
+      desc: '신분을 숨긴 독립운동가. 밤마다 친일파로 의심되는 사람 한 명의 정체(친일파인지 아닌지)를 몰래 확인할 수 있습니다.'
+    },
+    doc: {
+      name: '의원', team: 'kr', icon: '🩺',
+      desc: '밤마다 무고한 백성이라고 생각되는 사람 한 명을 친일파의 암살로부터 지킬 수 있습니다. 자기 자신도 지킬 수 있어요.'
+    },
+    citizen: {
+      name: '백성', team: 'kr', icon: '🌾',
+      desc: '악랄한 친일파를 밝혀내서 반드시 처단하자! 밤에는 가장 의심되는 사람을 고르면 아침에 백성들의 의심 순위가 공개됩니다.'
+    }
+  };
+
+  const MISSIONS = [
+    { type: 'teacher', text: '토론 시간에 친일파 중 누군가가 "오늘 급식 정말 맛있겠다"라고 말하기' },
+    { type: 'teacher', text: '토론 시간에 친일파 중 누군가가 박수를 3번 치기' },
+    { type: 'teacher', text: '토론 시간에 친일파 중 누군가가 "나는 진짜 진짜 백성이야!"라고 말하기' },
+    { type: 'teacher', text: '토론 시간에 친일파 중 누군가가 선생님께 엄지척 보내기 👍' },
+    { type: 'teacher', text: '토론 시간에 친일파 중 누군가가 독립운동가 이름을 2명 이상 말하기' },
+    { type: 'teacher', text: '토론 시간에 친일파 중 누군가가 다른 친구 이름을 부르며 "수상하다"고 말하기' },
+    { type: 'teacher', text: '토론 시간에 친일파 중 누군가가 "대한독립 만세!"를 외치기' },
+    { type: 'auto', key: 'unanimous', text: '재판 투표에서 살아 있는 친일파 모두가 같은 사람에게 투표하기' },
+    { type: 'auto', key: 'killCitizen', text: '오늘 재판에서 백성 편 사람이 처형되게 만들기' },
+    { type: 'auto', key: 'noFriendlyFire', text: '재판 투표에서 친일파는 아무도 기권하지 않고, 친일파에게 투표하지도 않기' },
+    { type: 'auto', key: 'noExecution', text: '오늘 재판에서 아무도 처형되지 않게 만들기 (동점 만들기 등)' }
+  ];
+
+  const isJP = (p) => p && (p.role === 'ito' || p.role === 'jp');
+  const byId = (s, id) => s.players.find((p) => p.id === id);
+  const alive = (s) => s.players.filter((p) => p.alive);
+  const roleName = (r) => (ROLES[r] ? ROLES[r].name : '?');
+
+  function newGame() {
+    return {
+      v: 1,
+      phase: 'lobby',
+      round: 0,
+      nextId: 1,
+      players: [],
+      config: null,
+      night: null,
+      day: null,
+      morning: null,
+      verdict: null,
+      acks: {},
+      kimguRevealed: false,
+      kimguRevealRound: -1,
+      kimjjUsed: false,
+      hintPending: false,
+      spyLog: {},
+      ahnLog: [],
+      lastMission: -1,
+      winner: null,
+      citizenTotal: 0,
+      history: []
+    };
+  }
+
+  function recommendedConfig(n) {
+    if (n >= 24) return { jp: 5, spy: 2, doc: 2, kimgu: true, ahn: true, yoon: true, kimjj: true };
+    const jpTotal = Math.max(2, Math.round((n * 6) / 26));
+    return {
+      jp: jpTotal - 1,
+      spy: n >= 14 ? 2 : 1,
+      doc: n >= 14 ? 2 : 1,
+      kimgu: n >= 8, ahn: n >= 6, yoon: n >= 10, kimjj: n >= 12
+    };
+  }
+
+  function configCheck(cfg, n) {
+    const special = 1 + cfg.jp + cfg.spy + cfg.doc +
+      (cfg.kimgu ? 1 : 0) + (cfg.ahn ? 1 : 0) + (cfg.yoon ? 1 : 0) + (cfg.kimjj ? 1 : 0);
+    const citizens = n - special;
+    const jpTotal = 1 + cfg.jp;
+    const krTotal = n - jpTotal;
+    if (n < 5) return { ok: false, msg: '최소 5명이 필요해요.' };
+    if (citizens < 0) return { ok: false, msg: '특수 역할이 참가자 수보다 많아요.' };
+    if (jpTotal >= krTotal) return { ok: false, msg: '친일파가 너무 많아요.' };
+    return { ok: true, citizens, jpTotal, krTotal };
+  }
+
+  function cleanName(name) {
+    return String(name || '').replace(/\s+/g, ' ').trim().slice(0, 12);
+  }
+
+  function addPlayer(s, opt) {
+    let name = cleanName(opt.name);
+    if (!name) return { ok: false, error: '이름을 입력해 주세요.' };
+    if (s.phase !== 'lobby') return { ok: false, error: '게임이 이미 시작되었어요. 다음 판에 참가해 주세요.' };
+    if (s.players.length >= 40) return { ok: false, error: '방이 가득 찼어요.' };
+    const base = name; let k = 2;
+    while (s.players.some((p) => p.name === name)) name = base + k++;
+    const p = { id: 'p' + s.nextId++, name, token: opt.token || null, isBot: !!opt.isBot, role: null, alive: true, cause: null };
+    s.players.push(p);
+    return { ok: true, player: p };
+  }
+
+  function removePlayer(s, id) {
+    if (s.phase !== 'lobby') return;
+    s.players = s.players.filter((p) => p.id !== id);
+  }
+
+  function startGame(s, cfg) {
+    const n = s.players.length;
+    const chk = configCheck(cfg, n);
+    if (!chk.ok) return chk;
+    const roles = ['ito'];
+    for (let i = 0; i < cfg.jp; i++) roles.push('jp');
+    if (cfg.kimgu) roles.push('kimgu');
+    if (cfg.ahn) roles.push('ahn');
+    if (cfg.yoon) roles.push('yoon');
+    if (cfg.kimjj) roles.push('kimjj');
+    for (let i = 0; i < cfg.spy; i++) roles.push('spy');
+    for (let i = 0; i < cfg.doc; i++) roles.push('doc');
+    while (roles.length < n) roles.push('citizen');
+    const deck = shuffle(roles);
+    s.players.forEach((p, i) => { p.role = deck[i]; p.alive = true; p.cause = null; });
+    s.config = Object.assign({}, cfg);
+    s.round = 0;
+    s.acks = {};
+    s.kimguRevealed = false; s.kimguRevealRound = -1; s.kimjjUsed = false;
+    s.hintPending = false; s.spyLog = {}; s.ahnLog = []; s.winner = null;
+    s.night = null; s.day = null; s.morning = null; s.verdict = null; s.history = [];
+    s.citizenTotal = s.players.filter((p) => !isJP(p)).length;
+    s.phase = 'roles';
+    return { ok: true };
+  }
+
+  function ack(s, pid) { if (s.phase === 'roles') s.acks[pid] = true; }
+
+  /* ---------------- 밤 ---------------- */
+  function startNight(s) {
+    if (s.day) s.hintPending = s.day.missionResult === false;
+    s.round += 1;
+    s.night = { jp: {}, snipe: null, inv: {}, prot: {}, sus: {} };
+    s.phase = 'night';
+  }
+
+  function nightKind(p) {
+    if (isJP(p)) return 'jp';
+    if (p.role === 'ahn') return 'snipe';
+    if (p.role === 'spy') return 'inv';
+    if (p.role === 'doc') return 'prot';
+    return 'sus';
+  }
+
+  function nightAction(s, pid, target) {
+    if (s.phase !== 'night') return { ok: false, error: '지금은 밤이 아니에요.' };
+    const p = byId(s, pid); const t = byId(s, target);
+    if (!p || !p.alive) return { ok: false, error: '탈락한 사람은 행동할 수 없어요.' };
+    if (!t || !t.alive) return { ok: false, error: '살아 있는 사람만 고를 수 있어요.' };
+    const kind = nightKind(p);
+    if (kind !== 'prot' && t.id === p.id) return { ok: false, error: '자기 자신은 고를 수 없어요.' };
+    if (kind === 'jp') {
+      if (isJP(t)) return { ok: false, error: '같은 편 친일파는 고를 수 없어요.' };
+      s.night.jp[pid] = target;
+    } else if (kind === 'snipe') {
+      s.night.snipe = target;
+    } else if (kind === 'inv') {
+      if (s.night.inv[pid]) return { ok: false, error: '오늘 밤은 이미 정체를 확인했어요.' };
+      s.night.inv[pid] = target;
+      (s.spyLog[pid] = s.spyLog[pid] || []).push({ round: s.round, target, name: t.name, jp: isJP(t) });
+    } else if (kind === 'prot') {
+      s.night.prot[pid] = target;
+    } else {
+      s.night.sus[pid] = target;
+    }
+    return { ok: true };
+  }
+
+  function nightDone(s, pid) {
+    const p = byId(s, pid); if (!p || !p.alive || !s.night) return false;
+    const k = nightKind(p);
+    if (k === 'jp') return !!s.night.jp[pid];
+    if (k === 'snipe') return !!s.night.snipe;
+    return !!s.night[k][pid];
+  }
+
+  function nightProgress(s) {
+    const al = alive(s);
+    return { done: al.filter((p) => nightDone(s, p.id)).length, total: al.length };
+  }
+
+  function botNight(s) {
+    for (const p of alive(s)) {
+      if (!p.isBot || nightDone(s, p.id)) continue;
+      const k = nightKind(p);
+      let cands = alive(s).filter((x) => x.id !== p.id || k === 'prot');
+      if (k === 'jp') cands = cands.filter((x) => !isJP(x));
+      if (cands.length) nightAction(s, p.id, pick(cands).id);
+    }
+  }
+
+  function topOf(tally) {
+    let best = 0; let tops = [];
+    for (const [id, c] of Object.entries(tally)) {
+      if (c > best) { best = c; tops = [id]; } else if (c === best && c > 0) tops.push(id);
+    }
+    return { best, tops };
+  }
+
+  function deathText(p, cause) {
+    const r = roleName(p.role);
+    switch (cause) {
+      case 'assassin': return `💀 ${p.name} 님이 밤사이 친일파에게 암살당했습니다. (정체: ${r})`;
+      case 'snipe': return `🎯 탕! 안중근의 총알이 ${p.name} 님을 명중했습니다! 정체는 ${r}!`;
+      case 'itoChain': return `⛓️ 이토 히로부미가 쓰러지자, 친일파 ${p.name} 님의 정체도 밝혀져 함께 탈락합니다!`;
+      case 'trial': return `⚖️ 재판 결과 ${p.name} 님이 처형되었습니다. (정체: ${r})`;
+      case 'bomb': return `💥 윤봉길의 물병 폭탄이 터졌습니다! ${p.name} 님도 함께 탈락합니다. (정체: ${r})`;
+      default: return `${p.name} 님이 탈락했습니다. (정체: ${r})`;
+    }
+  }
+
+  function kill(s, pid, cause, msgs) {
+    const p = byId(s, pid);
+    if (!p || !p.alive) return;
+    p.alive = false; p.cause = cause; p.deathRound = s.round;
+    msgs.push({ kind: isJP(p) ? 'good' : 'bad', text: deathText(p, cause) });
+    if (p.role === 'ito') {
+      const others = s.players.filter((x) => x.alive && x.role === 'jp');
+      if (others.length) kill(s, pick(others).id, 'itoChain', msgs);
+    }
+  }
+
+  function makeHint(s) {
+    const jps = alive(s).filter(isJP);
+    if (!jps.length) return null;
+    const one = pick(jps);
+    const others = shuffle(alive(s).filter((p) => !isJP(p))).slice(0, 2);
+    const names = shuffle([one, ...others]).map((p) => p.name);
+    return { kind: 'hint', text: `🔍 어제 친일파가 미션에 실패했습니다! 힌트: [ ${names.join(', ')} ] 이 중 한 명은 친일파입니다.` };
+  }
+
+  function resolveNight(s) {
+    if (s.phase !== 'night') return;
+    botNight(s);
+    const msgs = [];
+    const n = s.night;
+    const tally = {};
+    for (const [pid, t] of Object.entries(n.jp)) {
+      const p = byId(s, pid); const tp = byId(s, t);
+      if (p && p.alive && isJP(p) && tp && tp.alive) tally[t] = (tally[t] || 0) + 1;
+    }
+    const { tops } = topOf(tally);
+    const target = tops.length ? pick(tops) : null;
+    const protectedIds = Object.entries(n.prot)
+      .filter(([d]) => { const dp = byId(s, d); return dp && dp.alive && dp.role === 'doc'; })
+      .map(([, t]) => t);
+    const ahn = s.players.find((p) => p.role === 'ahn' && p.alive);
+    const snipeT = ahn && n.snipe ? byId(s, n.snipe) : null;
+    const snipeHit = !!(snipeT && snipeT.alive && isJP(snipeT));
+    if (ahn && snipeT) s.ahnLog.push({ round: s.round, name: snipeT.name, hit: snipeHit });
+
+    if (target) {
+      const tp = byId(s, target);
+      const exposed = tp.role === 'kimgu' && s.kimguRevealRound === s.round - 1;
+      if (protectedIds.includes(target) && !exposed) {
+        msgs.push({ kind: 'good', text: '🩺 의원이 친일파의 암살 시도를 막아냈습니다! 아무도 암살당하지 않았습니다.' });
+      } else {
+        kill(s, target, 'assassin', msgs);
+      }
+    } else {
+      msgs.push({ kind: 'info', text: '🌙 조용한 밤이었습니다. 아무도 암살당하지 않았습니다.' });
+    }
+    if (snipeHit) kill(s, snipeT.id, 'snipe', msgs);
+
+    // 백성들의 의심 순위 (참고용)
+    const sus = {};
+    for (const [pid, t] of Object.entries(n.sus)) {
+      const p = byId(s, pid); const tp = byId(s, t);
+      if (p && tp && tp.alive) sus[t] = (sus[t] || 0) + 1;
+    }
+    const susTop = Object.entries(sus).sort((a, b) => b[1] - a[1]).slice(0, 3)
+      .map(([id, c]) => ({ id, name: byId(s, id).name, count: c }));
+
+    if (s.hintPending) {
+      const h = makeHint(s);
+      if (h) msgs.push(h);
+      s.hintPending = false;
+    }
+    s.morning = { round: s.round, msgs, susTop };
+    s.history.push(...msgs.map((m) => Object.assign({ when: `${s.round}번째 밤` }, m)));
+    if (!checkWin(s)) s.phase = 'morning';
+  }
+
+  /* ---------------- 낮 ---------------- */
+  function startDay(s, missionIdx) {
+    let idx = missionIdx;
+    if (idx == null) {
+      const pool = MISSIONS.map((_, i) => i).filter((i) => i !== s.lastMission);
+      idx = pick(pool);
+    }
+    s.lastMission = idx;
+    s.day = { round: s.round, beaten: null, beatenBy: null, votes: {}, mission: idx, missionResult: null, log: [] };
+    s.verdict = null;
+    s.phase = 'day';
+  }
+
+  function setMission(s, idx) {
+    if (!s.day || !MISSIONS[idx]) return;
+    s.day.mission = idx; s.day.missionResult = null; s.lastMission = idx;
+  }
+  function setMissionResult(s, val) { if (s.day) s.day.missionResult = val; }
+
+  function revealKimgu(s, pid) {
+    const p = byId(s, pid);
+    if (s.phase !== 'day' || !p || !p.alive || p.role !== 'kimgu' || s.kimguRevealed) return { ok: false, error: '지금은 신분을 밝힐 수 없어요.' };
+    s.kimguRevealed = true; s.kimguRevealRound = s.round;
+    const m = { kind: 'good', text: `🎖️ ${p.name} 님이 자신이 한인애국단의 수장 김구임을 밝혔습니다! 이제부터 투표권이 3표입니다.` };
+    s.day.log.push(m); s.history.push(Object.assign({ when: `${s.round}번째 낮` }, m));
+    return { ok: true };
+  }
+
+  function beat(s, pid, target) {
+    const p = byId(s, pid); const t = byId(s, target);
+    if (s.phase !== 'day' || !p || !p.alive || p.role !== 'kimjj' || s.kimjjUsed) return { ok: false, error: '지금은 사용할 수 없어요.' };
+    if (!t || !t.alive || t.id === p.id) return { ok: false, error: '다른 살아 있는 사람을 골라 주세요.' };
+    s.kimjjUsed = true; s.day.beaten = t.id; s.day.beatenBy = p.id;
+    const m = { kind: 'info', text: `👊 열받은 독립군 장군이 ${t.name} 님을 두들겨 팼습니다! ${t.name} 님은 오늘 재판 투표에 참여할 수 없습니다.` };
+    s.day.log.push(m); s.history.push(Object.assign({ when: `${s.round}번째 낮` }, m));
+    return { ok: true };
+  }
+
+  function canVote(s, pid) {
+    const p = byId(s, pid);
+    return !!(p && p.alive && s.day && s.day.beaten !== pid);
+  }
+  function voteWeight(s, pid) {
+    const p = byId(s, pid);
+    return p && p.role === 'kimgu' && s.kimguRevealed ? 3 : 1;
+  }
+
+  function startVote(s) { if (s.phase === 'day') { s.day.votes = {}; s.phase = 'vote'; } }
+
+  function vote(s, pid, target) {
+    if (s.phase !== 'vote') return { ok: false, error: '지금은 투표 시간이 아니에요.' };
+    if (!canVote(s, pid)) return { ok: false, error: '투표할 수 없어요.' };
+    if (target !== 'abstain') {
+      const t = byId(s, target);
+      if (!t || !t.alive || t.id === pid) return { ok: false, error: '다른 살아 있는 사람을 골라 주세요.' };
+    }
+    s.day.votes[pid] = target;
+    return { ok: true };
+  }
+
+  function voteProgress(s) {
+    const voters = alive(s).filter((p) => canVote(s, p.id));
+    return { done: voters.filter((p) => s.day.votes[p.id]).length, total: voters.length };
+  }
+
+  function evalAutoMission(s, key, executed) {
+    const jps = alive(s).filter((p) => isJP(p) && canVote(s, p.id));
+    const votes = jps.map((p) => s.day.votes[p.id]);
+    switch (key) {
+      case 'unanimous':
+        return jps.length > 0 && votes.every((v) => v && v !== 'abstain' && v === votes[0]);
+      case 'killCitizen':
+        return !!executed && !isJP(executed);
+      case 'noFriendlyFire':
+        return votes.every((v) => v && v !== 'abstain' && !isJP(byId(s, v)));
+      case 'noExecution':
+        return !executed;
+      default: return null;
+    }
+  }
+
+  function closeVote(s) {
+    if (s.phase !== 'vote') return;
+    for (const p of alive(s)) {
+      if (p.isBot && canVote(s, p.id) && !s.day.votes[p.id]) {
+        const c = alive(s).filter((x) => x.id !== p.id);
+        if (c.length) s.day.votes[p.id] = pick(c).id;
+      }
+    }
+    const tally = {};
+    for (const [pid, t] of Object.entries(s.day.votes)) {
+      if (t === 'abstain' || !canVote(s, pid)) continue;
+      tally[t] = (tally[t] || 0) + voteWeight(s, pid);
+    }
+    const { best, tops } = topOf(tally);
+    const executed = tops.length === 1 ? byId(s, tops[0]) : null;
+    const m = MISSIONS[s.day.mission];
+    if (m && m.type === 'auto') s.day.missionResult = evalAutoMission(s, m.key, executed);
+    const msgs = [];
+    if (executed) kill(s, executed.id, 'trial', msgs);
+    else if (tops.length > 1) msgs.push({ kind: 'info', text: `⚖️ 최다 득표가 ${best}표로 동점입니다. 아무도 처형되지 않았습니다.` });
+    else msgs.push({ kind: 'info', text: '⚖️ 표가 모이지 않아 아무도 처형되지 않았습니다.' });
+    const tallyList = Object.entries(tally).sort((a, b) => b[1] - a[1])
+      .map(([id, c]) => ({ id, name: byId(s, id).name, count: c }));
+    s.verdict = { round: s.round, tally: tallyList, executed: executed ? executed.id : null, msgs };
+    s.history.push(...msgs.map((x) => Object.assign({ when: `${s.round}번째 낮` }, x)));
+    if (executed && executed.role === 'yoon') {
+      if (executed.isBot) {
+        const c = alive(s);
+        if (c.length) return bomb(s, executed.id, pick(c).id);
+      }
+      s.phase = 'bomb'; s.verdict.bomber = executed.id;
+      return;
+    }
+    if (!checkWin(s)) s.phase = 'verdict';
+  }
+
+  function bomb(s, pid, target) {
+    if (s.phase !== 'bomb' && !(s.verdict && s.verdict.executed === pid)) return { ok: false, error: '지금은 폭탄을 쓸 수 없어요.' };
+    const p = byId(s, pid); const t = byId(s, target);
+    if (!p || p.role !== 'yoon' || !s.verdict || s.verdict.executed !== pid) return { ok: false, error: '폭탄을 쓸 수 없어요.' };
+    if (!t || !t.alive) return { ok: false, error: '살아 있는 사람을 골라 주세요.' };
+    const msgs = [];
+    kill(s, t.id, 'bomb', msgs);
+    s.verdict.msgs.push(...msgs);
+    s.verdict.bomber = null;
+    s.history.push(...msgs.map((x) => Object.assign({ when: `${s.round}번째 낮` }, x)));
+    if (!checkWin(s)) s.phase = 'verdict';
+    return { ok: true };
+  }
+
+  function skipBomb(s) {
+    if (s.phase !== 'bomb') return;
+    s.verdict.msgs.push({ kind: 'info', text: '💣 윤봉길이 폭탄을 던지지 않았습니다.' });
+    s.verdict.bomber = null;
+    if (!checkWin(s)) s.phase = 'verdict';
+  }
+
+  /* ---------------- 승리 ---------------- */
+  function stats(s) {
+    const jpAlive = s.players.filter((p) => isJP(p) && p.alive).length;
+    const jpTotal = s.players.filter(isJP).length;
+    const krDead = s.players.filter((p) => !isJP(p) && !p.alive).length;
+    const need = Math.ceil(s.citizenTotal / 2);
+    return { jpAlive, jpTotal, krDead, krTotal: s.citizenTotal, need };
+  }
+
+  function checkWin(s) {
+    if (!s.players.some((p) => p.role)) return false;
+    const st = stats(s);
+    if (st.jpAlive === 0) s.winner = 'kr';
+    else if (st.krDead >= st.need) s.winner = 'jp';
+    if (s.winner) { s.phase = 'end'; return true; }
+    return false;
+  }
+
+  function backToLobby(s) {
+    s.players.forEach((p) => { p.role = null; p.alive = true; p.cause = null; });
+    s.phase = 'lobby'; s.winner = null; s.round = 0;
+    s.night = s.day = s.morning = s.verdict = null;
+  }
+
+  /* ---------------- 학생 화면에 보낼 정보 ---------------- */
+  function publicPlayers(s, showAllRoles) {
+    return s.players.map((p) => ({
+      id: p.id, name: p.name, alive: p.alive,
+      role: (!p.alive || showAllRoles) && p.role ? p.role : null,
+      kimgu: s.kimguRevealed && p.role === 'kimgu',
+      beaten: !!(s.day && s.day.beaten === p.id && (s.phase === 'day' || s.phase === 'vote'))
+    }));
+  }
+
+  function viewFor(s, pid) {
+    const me = byId(s, pid);
+    if (!me) return null;
+    const end = s.phase === 'end';
+    const v = {
+      phase: s.phase, round: s.round,
+      me: { id: me.id, name: me.name, role: s.phase === 'lobby' ? null : me.role, alive: me.alive },
+      players: publicPlayers(s, end),
+      stats: s.phase === 'lobby' ? null : stats(s),
+      winner: s.winner
+    };
+    if (s.phase === 'lobby') return v;
+    if (s.phase === 'roles') v.acked = !!s.acks[pid];
+    if (isJP(me)) {
+      v.team = s.players.filter(isJP).map((p) => ({ id: p.id, name: p.name, role: p.role, alive: p.alive }));
+    }
+    if (me.role === 'spy') v.spyLog = s.spyLog[pid] || [];
+    if (me.role === 'ahn') v.ahnLog = s.ahnLog;
+    if (s.phase === 'night' && me.alive) {
+      v.kind = nightKind(me);
+      const n = s.night;
+      if (v.kind === 'jp') {
+        v.mine = n.jp[pid] || null;
+        v.teamVotes = Object.entries(n.jp).map(([a, t]) => ({ from: byId(s, a).name, to: t, toName: byId(s, t) ? byId(s, t).name : '' }));
+      } else if (v.kind === 'snipe') v.mine = n.snipe;
+      else v.mine = n[v.kind][pid] || null;
+      if (v.kind === 'inv' && n.inv[pid]) {
+        const t = byId(s, n.inv[pid]);
+        v.invResult = { name: t.name, jp: isJP(t) };
+      }
+    }
+    if (s.phase === 'morning') v.morning = s.morning;
+    if (s.day && ['day', 'vote', 'bomb', 'verdict'].includes(s.phase)) {
+      v.dayLog = s.day.log;
+      v.beaten = s.day.beaten;
+      if (isJP(me)) v.mission = MISSIONS[s.day.mission].text;
+      if (me.role === 'kimgu') v.canReveal = !s.kimguRevealed && me.alive && s.phase === 'day';
+      if (me.role === 'kimjj') v.canBeat = !s.kimjjUsed && me.alive && s.phase === 'day';
+      if (s.phase === 'vote') {
+        v.canVote = canVote(s, pid);
+        v.myVote = s.day.votes[pid] || null;
+        v.weight = voteWeight(s, pid);
+      }
+    }
+    if (s.verdict && ['bomb', 'verdict', 'end'].includes(s.phase)) v.verdict = s.verdict;
+    if (s.phase === 'bomb') v.bomber = s.verdict.bomber === pid;
+    if (end && s.morning && !s.verdict) v.morning = s.morning;
+    if (end) v.lastMsgs = (s.history.slice(-4));
+    return v;
+  }
+
+  function handleAction(s, pid, a) {
+    switch (a.a) {
+      case 'ack': ack(s, pid); return { ok: true };
+      case 'night': return nightAction(s, pid, a.target);
+      case 'vote': return vote(s, pid, a.target);
+      case 'reveal': return revealKimgu(s, pid);
+      case 'beat': return beat(s, pid, a.target);
+      case 'bomb': return bomb(s, pid, a.target);
+      default: return { ok: false, error: '알 수 없는 행동' };
+    }
+  }
+
+  const api = {
+    ROLES, MISSIONS, setRng, newGame, recommendedConfig, configCheck, addPlayer, removePlayer,
+    startGame, ack, startNight, nightAction, nightKind, nightDone, nightProgress, resolveNight,
+    startDay, setMission, setMissionResult, revealKimgu, beat, startVote, vote, voteProgress,
+    canVote, voteWeight, closeVote, bomb, skipBomb, checkWin, stats, backToLobby, viewFor,
+    handleAction, isJP, byId, roleName, cleanName
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Engine = api;
+})(this);
+
+</script>
+<script>
+/* 친일파 처단 작전 - 화면 & 실시간 통신 */
+(function () {
+  'use strict';
+  const E = window.Engine;
+  const app = document.getElementById('app');
+  const PREFIX = 'sunbu-ilje-game-v1-';
+  const params = new URLSearchParams(location.search);
+  const LOCAL = params.has('local');
+  // 학생 태블릿이 접속할 수 있는 진짜 웹 주소로 열렸는지 확인
+  function hostingProblem() {
+    if (LOCAL) return null;
+    let framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+    if (location.protocol === 'file:') return '이 파일을 컴퓨터에서 바로 열었어요 (주소가 file:// 로 시작).';
+    if (!/^https?:$/.test(location.protocol) || location.origin === 'null') return '임시 미리보기 화면에서 열려 있어요.';
+    if (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) return '이 컴퓨터 안에서만 열리는 주소예요.';
+    if (framed || /claude|anthropic|usercontent/.test(location.hostname)) return 'Claude 대화창의 미리보기 안에서 열려 있어요.';
+    return null;
+  }
+  const HOST_PROBLEM = hostingProblem();
+
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장 불가 */ } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { /* 무시 */ } }
+  };
+  // 테스트 모드에서는 탭마다 다른 학생이 되도록 탭별 저장소를 써요
+  const sstore = LOCAL ? {
+    get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 무시 */ } },
+    del(k) { try { sessionStorage.removeItem(k); } catch (e) { /* 무시 */ } }
+  } : store;
+  const esc = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rid = (n) => Math.random().toString(36).slice(2, 2 + n);
+  let toastTimer = null;
+  function toast(msg) {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.remove('hidden');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+  }
+  function setNight(on) { document.body.classList.toggle('night', !!on); }
+  const roleIcon = (r) => (E.ROLES[r] ? E.ROLES[r].icon : '');
+  const roleName = (r) => E.roleName(r);
+  const isJPRole = (r) => r === 'ito' || r === 'jp';
+
+  /* ---------- 공통 클릭 처리 (두 번 눌러 확인 포함) ---------- */
+  let ACTIONS = {};
+  app.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    if (b.hasAttribute('data-confirm') && !b.hasAttribute('data-armed')) {
+      b.setAttribute('data-armed', '1');
+      b.dataset.orig = b.innerHTML;
+      b.textContent = b.getAttribute('data-confirm') || '한 번 더 누르면 실행돼요';
+      setTimeout(() => { if (b.isConnected && b.hasAttribute('data-armed')) { b.removeAttribute('data-armed'); b.innerHTML = b.dataset.orig; } }, 3500);
+      return;
+    }
+    const fn = ACTIONS[b.dataset.act];
+    if (fn) fn(b.dataset, b);
+  });
+
+  /* ---------- 게임 설명서 ---------- */
+  function rulesHTML() {
+    const r = E.ROLES;
+    const li = (k, extra) => `<p><b>${r[k].icon} ${r[k].name}${extra || ''}</b> – ${esc(r[k].desc)}</p>`;
+    return `<div class="modal" data-act="close-modal"><div class="card" onclick="event.stopPropagation()">
+      <div class="row"><h2 class="serif" style="margin:0">📜 친일파 처단 게임 설명서</h2><span class="spacer"></span><button class="small" data-act="close-modal">닫기 ✕</button></div>
+      <p>이 게임은 일제강점기를 배경으로 합니다. 게임마다 뽑기로 역할을 정하고, 낮이나 밤에 역할에 맞는 행동을 해요.</p>
+      <h3>☆ 승리 조건</h3>
+      <p>1) 친일파(이토 히로부미 포함)가 모두 제거되면 <b>대한제국 백성의 승리</b><br>2) 백성 편의 반 이상이 사망하면 <b>친일파의 승리</b></p>
+      <h3>🔄 진행 순서</h3>
+      <p>🌙 밤: 모두 태블릿을 가리고 행동을 골라요. (백성도 의심되는 사람을 골라야 해요!)<br>☀️ 아침: 밤사이 일어난 일이 공개돼요.<br>🗣️ 낮: 토론하고, 친일파는 선생님 화면의 미션을 수행해요. 미션에 실패하면 다음 날 아침 힌트가 공개돼요.<br>⚖️ 재판: 친일파로 의심되는 사람에게 투표해요. 가장 많은 표를 받은 사람이 처형돼요. (동점이면 아무도 처형되지 않아요)<br>탈락한 사람은 정체가 공개되고, 말없이 지켜봐요 🤐</p>
+      <h3>🎭 역할</h3>
+      ${li('jp')}${li('ito')}${li('kimgu')}${li('ahn')}${li('yoon')}${li('kimjj')}${li('spy')}${li('doc')}${li('citizen')}
+    </div></div>`;
+  }
+  ACTIONS['rules'] = () => { const d = document.createElement('div'); d.id = 'rulesbox'; d.innerHTML = rulesHTML(); document.body.appendChild(d); d.addEventListener('click', (e) => { const b = e.target.closest('[data-act="close-modal"]'); if (b && (b === e.target || b.tagName === 'BUTTON')) d.remove(); }); };
+
+  /* ---------- 통신: 선생님(방장) ---------- */
+  function createHostNet(code, h) {
+    if (LOCAL) {
+      const bc = new BroadcastChannel('ilje-' + code);
+      bc.onmessage = (e) => { const m = e.data; if (m && m.to === 'host') h.onMsg(m.from, m.data); };
+      setTimeout(h.onOpen, 0);
+      return { send(cid, data) { bc.postMessage({ to: cid, data }); }, destroy() { bc.close(); } };
+    }
+    if (typeof Peer === 'undefined') { setTimeout(() => h.onError({ type: 'nolib' }), 0); return { send() {}, destroy() {} }; }
+    const peer = new Peer(PREFIX + code, { debug: 0 });
+    const conns = new Map();
+    peer.on('open', () => h.onOpen());
+    peer.on('error', (e) => h.onError(e));
+    peer.on('disconnected', () => setTimeout(() => { if (!peer.destroyed && peer.disconnected) peer.reconnect(); }, 1500));
+    peer.on('connection', (conn) => {
+      conn.on('open', () => conns.set(conn.peer, conn));
+      conn.on('data', (d) => h.onMsg(conn.peer, d));
+      conn.on('close', () => { if (conns.get(conn.peer) === conn) { conns.delete(conn.peer); h.onClose(conn.peer); } });
+      conn.on('error', () => {});
+    });
+    return {
+      send(cid, data) { const c = conns.get(cid); if (c && c.open) { try { c.send(data); } catch (e) { /* 무시 */ } } },
+      destroy() { try { peer.destroy(); } catch (e) { /* 무시 */ } }
+    };
+  }
+
+  /* ---------- 통신: 학생 ---------- */
+  function createClientNet(code, h) {
+    if (LOCAL) {
+      const cid = 'c' + rid(8);
+      const bc = new BroadcastChannel('ilje-' + code);
+      bc.onmessage = (e) => { if (e.data && e.data.to === cid) h.onMsg(e.data.data); };
+      setTimeout(() => h.onStatus('open'), 0);
+      return { send(d) { bc.postMessage({ to: 'host', from: cid, data: d }); }, isOpen: () => true, destroy() { bc.close(); } };
+    }
+    if (typeof Peer === 'undefined') { setTimeout(() => h.onStatus('nolib'), 0); return { send() {}, isOpen: () => false, destroy() {} }; }
+    let peer = null; let conn = null; let retry = 0; let timer = null; let stopped = false;
+    function schedule(full) {
+      if (timer || stopped) return;
+      timer = setTimeout(() => {
+        timer = null;
+        if (full && peer) { try { peer.destroy(); } catch (e) { /* 무시 */ } peer = null; }
+        connect();
+      }, Math.min(1000 * (1 + retry++), 5000));
+    }
+    function dial() {
+      const c = peer.connect(PREFIX + code, { reliable: true });
+      conn = c;
+      c.on('open', () => { if (conn !== c) return; retry = 0; h.onStatus('open'); });
+      c.on('data', (d) => { if (conn === c) h.onMsg(d); });
+      c.on('close', () => { if (conn !== c) return; h.onStatus('closed'); schedule(false); });
+      c.on('error', () => {});
+    }
+    function connect() {
+      if (stopped) return;
+      if (!peer || peer.destroyed) {
+        peer = new Peer({ debug: 0 });
+        peer.on('open', () => dial());
+        peer.on('error', (e) => {
+          if (e.type === 'peer-unavailable') { h.onStatus('noroom'); schedule(false); } else { h.onStatus('closed'); schedule(true); }
+        });
+        peer.on('disconnected', () => schedule(true));
+      } else if (peer.disconnected) {
+        schedule(true);
+      } else dial();
+    }
+    connect();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !(conn && conn.open)) { retry = 0; schedule(true); }
+    });
+    return {
+      send(d) { if (conn && conn.open) { try { conn.send(d); } catch (e) { /* 무시 */ } } },
+      isOpen: () => !!(conn && conn.open),
+      destroy() { stopped = true; try { peer && peer.destroy(); } catch (e) { /* 무시 */ } }
+    };
+  }
+
+  /* =====================================================
+     홈 화면
+     ===================================================== */
+  function renderHome() {
+    setNight(false);
+    const saved = store.get('ilje-host');
+    app.innerHTML = `<div class="home">
+      <div class="flag">🇰🇷</div>
+      <h1 class="serif">친일파 처단 작전</h1>
+      <div class="sub">일제강점기, 친일파를 찾아 처단하라!</div>
+      <div class="choice">
+        <button class="primary" data-act="go-student">🙋 학생<small>방 코드로 참가하기</small></button>
+        <button class="blue" data-act="go-host">🧑‍🏫 선생님<small>새 게임 방 만들기</small></button>
+      </div>
+      ${saved && saved.state ? `<button class="ghost" data-act="resume-host">↩️ 진행 중이던 게임 이어서 진행하기 (방 코드 ${esc(saved.code)})</button>` : ''}
+      <button class="ghost small" data-act="rules">📜 게임 설명서</button>
+      ${LOCAL ? '<div class="muted">🧪 테스트 모드: 같은 브라우저의 탭끼리만 연결돼요</div>' : ''}
+    </div>`;
+  }
+  ACTIONS['go-student'] = () => Student.joinScreen();
+  ACTIONS['go-host'] = () => Host.start(null);
+  ACTIONS['resume-host'] = () => { const sv = store.get('ilje-host'); Host.start(sv); };
+
+  /* =====================================================
+     선생님 (방장) 화면
+     ===================================================== */
+  const Host = {
+    s: null, code: null, net: null, cid2pid: new Map(), pid2cid: new Map(),
+    cfg: null, cfgTouched: false, peek: false, online: false, err: null,
+    timer: { end: 0, left: 0, running: false, iv: null }, bound: false,
+
+    start(saved) {
+      setNight(false);
+      if (saved && saved.state) { this.s = saved.state; this.code = saved.code; this.cfg = saved.cfg || null; this.cfgTouched = !!saved.cfgTouched; } else { this.s = E.newGame(); this.code = String(Math.floor(1000 + Math.random() * 9000)); }
+      this.open();
+      if (!this.bound) {
+        this.bound = true;
+        window.addEventListener('beforeunload', (e) => { if (this.s && this.s.phase !== 'lobby' && this.s.phase !== 'end') { e.preventDefault(); e.returnValue = ''; } });
+      }
+      this.render();
+    },
+    open() {
+      if (this.net) this.net.destroy();
+      this.online = false; this.err = null;
+      this.cid2pid.clear(); this.pid2cid.clear();
+      this.net = createHostNet(this.code, {
+        onOpen: () => { this.online = true; this.err = null; this.render(); },
+        onError: (e) => {
+          if (e.type === 'unavailable-id') {
+            if (this.s.phase === 'lobby' && this.s.players.length === 0) { this.code = String(Math.floor(1000 + Math.random() * 9000)); this.open(); }
+            else { this.err = '같은 방 코드가 아직 사용 중이에요. 잠시 후 자동으로 다시 시도합니다…'; setTimeout(() => this.open(), 4000); }
+          } else if (e.type === 'nolib') { this.err = '인터넷 연결이 필요해요. (실시간 통신 라이브러리를 불러오지 못했어요)'; }
+          else if (e.type === 'network' || e.type === 'server-error' || e.type === 'socket-error') { this.err = '연결 서버와 통신이 끊겼어요. 다시 연결하는 중…'; setTimeout(() => this.open(), 3000); }
+          this.render();
+        },
+        onMsg: (cid, m) => this.onMsg(cid, m),
+        onClose: (cid) => { const pid = this.cid2pid.get(cid); this.cid2pid.delete(cid); if (pid && this.pid2cid.get(pid) === cid) this.pid2cid.delete(pid); this.render(); }
+      });
+    },
+    bind(cid, p) {
+      const old = this.pid2cid.get(p.id);
+      if (old && old !== cid) this.cid2pid.delete(old);
+      this.cid2pid.set(cid, p.id); this.pid2cid.set(p.id, cid);
+    },
+    onMsg(cid, m) {
+      if (!m || typeof m !== 'object') return;
+      const s = this.s;
+      if (m.t === 'join') {
+        const token = String(m.token || '').slice(0, 40);
+        let p = token && s.players.find((x) => x.token === token);
+        if (!p && s.phase !== 'lobby') {
+          const nm = E.cleanName(m.name);
+          p = s.players.find((x) => x.name === nm && !x.isBot && !this.pid2cid.has(x.id));
+          if (p) p.token = token;
+        }
+        if (!p) {
+          const r = E.addPlayer(s, { name: m.name, token });
+          if (!r.ok) { this.net.send(cid, { t: 'err', msg: r.error, fatal: true }); return; }
+          p = r.player;
+        }
+        this.bind(cid, p);
+        this.changed();
+        return;
+      }
+      if (m.t === 'act') {
+        const pid = this.cid2pid.get(cid);
+        if (!pid) { this.net.send(cid, { t: 'rejoin' }); return; }
+        const r = E.handleAction(s, pid, m);
+        if (!r.ok) this.net.send(cid, { t: 'err', msg: r.error });
+        this.changed();
+      }
+      if (m.t === 'leave') {
+        const pid = this.cid2pid.get(cid);
+        if (pid && s.phase === 'lobby') { E.removePlayer(s, pid); this.pid2cid.delete(pid); this.cid2pid.delete(cid); this.changed(); }
+      }
+    },
+    save() { store.set('ilje-host', { code: this.code, state: this.s, cfg: this.cfg, cfgTouched: this.cfgTouched }); },
+    broadcast() { for (const [pid, cid] of this.pid2cid) this.net.send(cid, { t: 'view', v: E.viewFor(this.s, pid) }); },
+    changed() { this.save(); this.broadcast(); this.render(); },
+    getCfg() {
+      const n = this.s.players.length;
+      if (!this.cfgTouched || !this.cfg) this.cfg = E.recommendedConfig(n);
+      return this.cfg;
+    },
+
+    render() {
+      const s = this.s; if (!s) return;
+      setNight(s.phase === 'night');
+      const st = s.phase === 'lobby' ? null : E.stats(s);
+      const connected = this.pid2cid.size;
+      const phaseName = { lobby: '참가자 모집', roles: '역할 확인', night: `${s.round}번째 밤`, morning: `${s.round}번째 아침`, day: `${s.round}번째 낮`, vote: `${s.round}번째 재판`, bomb: '윤봉길의 폭탄', verdict: '재판 결과', end: '게임 종료' }[s.phase];
+      app.innerHTML = `
+        <div class="topbar">
+          <span class="title">🇰🇷 친일파 처단 작전</span>
+          <span class="pill">방 코드 <span class="codebig">${esc(this.code)}</span></span>
+          <span class="pill">${this.online ? '🟢' : '🔴'} 접속 ${connected}/${s.players.filter((p) => !p.isBot).length}명</span>
+          <span class="pill">${esc(phaseName)}</span>
+          <span class="spacer"></span>
+          <button data-act="rules">📜 설명서</button>
+          ${s.phase !== 'lobby' ? `<button data-act="peek">${this.peek ? '🙈 역할 숨기기' : '👁️ 역할 몰래 보기'}</button>` : ''}
+          <button data-act="fullscreen">⛶ 전체화면</button>
+          <button data-act="host-quit" data-confirm="정말 게임을 끝낼까요? 한 번 더 누르기">🚪 나가기</button>
+        </div>
+        ${this.err ? `<div class="wrap"><div class="msg bad">${esc(this.err)}</div></div>` : ''}
+        ${HOST_PROBLEM && s.phase === 'lobby' ? `<div class="wrap"><div class="msg hint">⚠️ ${esc(HOST_PROBLEM)} 그래서 QR과 주소가 학생 태블릿에서 열리지 않아요.<br>👉 index.html을 깃허브 페이지에 올린 뒤, 선생님 컴퓨터에서도 <b>https://아이디.github.io/저장소이름/</b> 주소로 열어서 [선생님]을 눌러 주세요. 그러면 QR이 그 주소로 바뀌어요.</div></div>` : ''}
+        <div class="hostgrid">
+          <div class="card stage">${this.stageHTML(st)}</div>
+          <div class="card stage">
+            ${st ? `<div class="stats">
+              <div class="stat">🗡️ 남은 친일파<br><b>${st.jpAlive}</b> / ${st.jpTotal}명</div>
+              <div class="stat">🌾 백성 편 희생<br><b>${st.krDead}</b> / ${st.krTotal}명 <span class="muted">(${st.need}명이면 친일파 승리)</span></div>
+            </div>` : ''}
+            <div class="row"><h3 style="margin:0">👥 참가자 (${s.players.length}명)</h3>${this.peek ? '<span class="warn">⚠️ 역할이 보이는 중! 학생들에게 보이지 않게 주의</span>' : ''}</div>
+            <div class="board">${this.boardHTML()}</div>
+          </div>
+        </div>`;
+      if (s.phase === 'lobby') this.drawQR();
+      this.updateTimer();
+    },
+
+    boardHTML() {
+      const s = this.s; const showAll = this.peek || s.phase === 'end';
+      return s.players.map((p) => {
+        const on = p.isBot || this.pid2cid.has(p.id);
+        const roleTxt = p.role && (!p.alive || showAll) ? `${roleIcon(p.role)} ${roleName(p.role)}` : (p.isBot ? '🤖 가상' : '');
+        const badges = [];
+        if (s.kimguRevealed && p.role === 'kimgu' && p.alive) badges.push('<span class="badge">🎖️ 김구 (3표)</span>');
+        if (s.day && s.day.beaten === p.id && (s.phase === 'day' || s.phase === 'vote')) badges.push('<span class="badge">👊 투표 불가</span>');
+        if (s.phase === 'roles' && s.acks[p.id]) badges.push('<span class="badge">✔ 확인</span>');
+        return `<div class="tile ${p.alive ? '' : 'dead'} ${on ? '' : 'off'} ${showAll && isJPRole(p.role) ? 'jp' : ''}">
+          <span class="dot"></span>${esc(p.name)}<small>${esc(roleTxt)}</small>${badges.join('')}
+          ${s.phase === 'lobby' ? `<button class="x" data-act="kick" data-id="${esc(p.id)}" title="내보내기">✕</button>` : ''}
+        </div>`;
+      }).join('') || '<div class="muted">아직 아무도 들어오지 않았어요.</div>';
+    },
+
+    joinURL() {
+      const base = location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('?')[0];
+      return base + '?code=' + this.code + (LOCAL ? '&local=1' : '');
+    },
+    drawQR() {
+      const el = document.getElementById('qr');
+      if (!el) return;
+      if (HOST_PROBLEM) {
+        el.innerHTML = '<div class="qrwarn">⚠️ 지금 주소로는<br>학생 태블릿이<br>들어올 수 없어요.<br>위쪽 노란 안내를<br>봐 주세요.</div>';
+        return;
+      }
+      try { el.innerHTML = window.QR.toSVG(this.joinURL(), 190) + '<div class="qrhint">눌러서 크게 보기</div>'; } catch (e) { el.textContent = 'QR을 만들 수 없어요'; }
+    },
+
+    stageHTML(st) {
+      const s = this.s;
+      const msgs = (list) => `<div class="msgs">${(list || []).map((m) => `<div class="msg ${esc(m.kind)}">${esc(m.text)}</div>`).join('')}</div>`;
+      switch (s.phase) {
+        case 'lobby': {
+          const n = s.players.length; const c = this.getCfg(); const chk = E.configCheck(c, n);
+          const row = (k, label) => `<div class="cfgrow">${label}<span class="spacer"></span><button class="small" data-act="cfg" data-k="${k}" data-d="-1">−</button><span class="n">${c[k]}</span><button class="small" data-act="cfg" data-k="${k}" data-d="1">+</button></div>`;
+          const tg = (k) => `<button class="toggle ${c[k] ? 'on' : ''}" data-act="cfgt" data-k="${k}">${roleIcon(k)} ${roleName(k)}</button>`;
+          return `<h2 class="serif">학생 입장 안내</h2>
+            <div class="join-info"><div id="qr" data-act="qr-big"></div><div>
+              <div class="label">① 태블릿에서 이 주소로 들어가요</div><div class="url">${esc(this.joinURL())}</div>
+              <div class="label">② 방 코드를 입력해요</div><div class="code">${esc(this.code)}</div>
+            </div></div>
+            <h3 style="margin:8px 0 0">🎭 역할 구성 (${n}명 기준)</h3>
+            <div class="cfg">${row('jp', '🗡️ 친일파 (이토 제외)')}${row('spy', '🕵️ 밀정')}${row('doc', '🩺 의원')}</div>
+            <div class="row">${tg('kimgu')}${tg('ahn')}${tg('yoon')}${tg('kimjj')}<button class="small ghost" data-act="cfg-reset">추천값으로</button></div>
+            <div>${chk.ok ? `이토 히로부미 1 + 친일파 ${c.jp} = <b>친일파 편 ${chk.jpTotal}명</b> · <b>백성 편 ${chk.krTotal}명</b> (그중 일반 백성 ${chk.citizens}명)` : `<span class="warn">${esc(chk.msg)}</span>`}</div>
+            <div class="row"><button class="primary big" data-act="start-game" ${chk.ok ? '' : 'disabled'}>🎲 역할 뽑기 & 게임 시작</button></div>
+            <div class="row muted" style="font-size:.9rem">🧪 혼자 미리 해 보려면 → <button class="small ghost" data-act="bots">🤖 가상 참가자 5명 추가</button> (봇은 아무렇게나 행동해요)</div>`;
+        }
+        case 'roles': {
+          const acked = Object.keys(s.acks).length + s.players.filter((p) => p.isBot && !s.acks[p.id]).length;
+          return `<div class="phasebig serif">🎲 역할 확인</div>
+            <div class="msg">태블릿에서 <b>내 역할</b>을 확인하세요!<br>절대 다른 친구에게 보여 주면 안 돼요 🤫</div>
+            <div>확인 완료 ${acked} / ${s.players.length}명</div>
+            <div class="progress"><div style="width:${(acked / Math.max(1, s.players.length)) * 100}%"></div></div>
+            <div class="row"><button class="primary big" data-act="night">🌙 첫 번째 밤 시작</button></div>`;
+        }
+        case 'night': {
+          const pr = E.nightProgress(s);
+          return `<div class="phasebig serif">🌙 ${s.round}번째 밤</div>
+            <div class="msg">모두 고개를 숙이고, 태블릿을 손으로 가린 채 행동을 고르세요.<br>백성도 가장 의심되는 사람을 꼭 골라야 해요!</div>
+            <div>행동 완료 ${pr.done} / ${pr.total}명</div>
+            <div class="progress"><div style="width:${(pr.done / Math.max(1, pr.total)) * 100}%"></div></div>
+            <div class="row"><button class="primary big" data-act="resolve" ${pr.done < pr.total ? 'data-confirm="아직 안 고른 사람이 있어요. 그래도 아침으로? (한 번 더)"' : ''}>☀️ 아침이 밝았습니다</button></div>`;
+        }
+        case 'morning': {
+          const mo = s.morning;
+          return `<div class="phasebig serif">🌅 ${s.round}번째 아침</div>${msgs(mo.msgs)}
+            ${mo.susTop && mo.susTop.length ? `<div class="notice">🌾 지난밤 백성들의 의심 순위: ${mo.susTop.map((x, i) => `${i + 1}위 ${esc(x.name)} (${x.count}표)`).join(' · ')}</div>` : ''}
+            <div class="row"><button class="primary big" data-act="day">🗣️ 낮 토론 시작</button></div>`;
+        }
+        case 'day': {
+          const m = E.MISSIONS[s.day.mission]; const res = s.day.missionResult;
+          return `<div class="phasebig serif">☀️ ${s.round}번째 낮</div>
+            <div class="mission"><div class="row"><b>📜 오늘의 친일파 미션</b><span class="spacer"></span><button class="small ghost" data-act="mission-next">🔄 다른 미션</button></div>
+              <div class="t">${esc(m.text)}</div>
+              ${m.type === 'teacher' ? `<div class="row" style="margin-top:10px"><span class="muted">선생님 판정:</span>
+                <button class="small ${res === true ? 'blue' : ''}" data-act="mres" data-v="1">✅ 성공</button>
+                <button class="small ${res === false ? 'primary' : ''}" data-act="mres" data-v="0">❌ 실패 (내일 힌트)</button></div>
+                <div class="muted" style="margin-top:6px">백성도 따라 해서 헷갈리게 만들 수 있어요!</div>` : '<div class="muted" style="margin-top:8px">🤖 재판 투표 결과로 자동 판정돼요.</div>'}
+            </div>
+            ${msgs(s.day.log)}
+            <div class="row"><span class="timer" id="timer">--:--</span>
+              <button class="small" data-act="timer" data-sec="60">1분</button><button class="small" data-act="timer" data-sec="180">3분</button><button class="small" data-act="timer" data-sec="300">5분</button><button class="small ghost" data-act="timer-stop">⏹</button></div>
+            <div class="row"><button class="primary big" data-act="vote">⚖️ 재판 투표 시작</button></div>`;
+        }
+        case 'vote': {
+          const pr = E.voteProgress(s);
+          return `<div class="phasebig serif">⚖️ ${s.round}번째 재판</div>
+            <div class="msg">태블릿에서 친일파로 의심되는 사람에게 투표하세요!${s.kimguRevealed ? '<br>🎖️ 정체를 밝힌 김구는 3표를 행사해요.' : ''}</div>
+            ${msgs(s.day.log)}
+            <div>투표 완료 ${pr.done} / ${pr.total}명</div>
+            <div class="progress"><div style="width:${(pr.done / Math.max(1, pr.total)) * 100}%"></div></div>
+            <div class="row"><button class="primary big" data-act="close-vote" ${pr.done < pr.total ? 'data-confirm="아직 투표 안 한 사람이 있어요. 마감할까요? (한 번 더)"' : ''}>🔔 투표 마감 & 결과 공개</button></div>`;
+        }
+        case 'bomb':
+          return `<div class="phasebig serif">💣 잠깐!</div>${this.tallyHTML()}${msgs(s.verdict.msgs)}
+            <div class="msg hint">처형된 사람은 윤봉길이었습니다! 윤봉길이 물병 폭탄을 던질 사람을 고르는 중…</div>
+            <div class="row"><button class="ghost" data-act="skip-bomb" data-confirm="폭탄 없이 넘어갈까요? (한 번 더)">건너뛰기</button></div>`;
+        case 'verdict': {
+          const m = E.MISSIONS[s.day.mission]; const res = s.day.missionResult;
+          return `<div class="phasebig serif">⚖️ 재판 결과</div>${this.tallyHTML()}${msgs(s.verdict.msgs)}
+            <div class="notice">📜 오늘의 친일파 미션: ${esc(m.text)}<br>결과: ${res === true ? '✅ 성공' : res === false ? '❌ 실패 → 내일 아침 친일파 힌트 공개!' : '판정 안 됨'}
+              <div class="row" style="margin-top:6px"><span class="muted">판정 바꾸기:</span><button class="small" data-act="mres" data-v="1">성공</button><button class="small" data-act="mres" data-v="0">실패</button></div></div>
+            <div class="row"><button class="primary big" data-act="night">🌙 ${s.round + 1}번째 밤으로</button></div>`;
+        }
+        case 'end': {
+          const groups = {};
+          s.players.forEach((p) => { (groups[p.role] = groups[p.role] || []).push(p); });
+          const order = ['ito', 'jp', 'kimgu', 'ahn', 'yoon', 'kimjj', 'spy', 'doc', 'citizen'];
+          const last = s.verdict && s.verdict.round === s.round ? s.verdict.msgs : (s.morning ? s.morning.msgs : []);
+          return `<div class="winner ${s.winner}">${s.winner === 'kr' ? '<div style="font-size:3rem">🇰🇷</div><h1 class="serif">대한제국 백성의 승리!</h1><div>친일파를 모두 처단했습니다. 대한독립 만세!</div>' : '<div style="font-size:3rem">🗡️</div><h1 class="serif">친일파의 승리…</h1><div>백성 편의 절반 이상이 희생되었습니다.</div>'}</div>
+            ${msgs(last)}
+            <h3 style="margin:4px 0">🎭 모두의 정체</h3>
+            <div class="rolelist">${order.filter((r) => groups[r]).map((r) => `<div>${roleIcon(r)} ${roleName(r)}: ${groups[r].map((p) => `${esc(p.name)}${p.alive ? '' : '💀'}`).join(', ')}</div>`).join('')}</div>
+            <div class="row"><button class="primary big" data-act="again">🔁 같은 친구들과 새 게임</button></div>`;
+        }
+      }
+      return '';
+    },
+    tallyHTML() {
+      const t = this.s.verdict.tally;
+      if (!t.length) return '<div class="muted">아무도 표를 받지 않았어요.</div>';
+      const max = t[0].count;
+      return `<div class="bars">${t.slice(0, 8).map((x) => `<div class="bar"><span class="nm">${esc(x.name)}</span><span class="bf" style="width:${(x.count / max) * 60}%"></span><span>${x.count}표</span></div>`).join('')}</div>`;
+    },
+    updateTimer() {
+      const el = document.getElementById('timer'); if (!el) return;
+      const t = this.timer;
+      const left = t.running ? Math.max(0, Math.round((t.end - Date.now()) / 1000)) : t.left;
+      el.textContent = `⏱️ ${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+      el.style.color = t.running && left <= 10 ? 'var(--red)' : '';
+      if (t.running && left === 0) { t.running = false; t.left = 0; clearInterval(t.iv); toast('⏰ 토론 시간 끝!'); }
+    }
+  };
+
+  Object.assign(ACTIONS, {
+    'cfg': (d) => { const c = Host.getCfg(); Host.cfgTouched = true; c[d.k] = Math.max(d.k === 'jp' ? 0 : 0, Math.min(15, c[d.k] + Number(d.d))); Host.save(); Host.render(); },
+    'cfgt': (d) => { const c = Host.getCfg(); Host.cfgTouched = true; c[d.k] = !c[d.k]; Host.save(); Host.render(); },
+    'cfg-reset': () => { Host.cfgTouched = false; Host.cfg = null; Host.save(); Host.render(); },
+    'kick': (d) => { const cid = Host.pid2cid.get(d.id); if (cid) { Host.net.send(cid, { t: 'err', msg: '선생님이 방에서 내보냈어요.', fatal: true }); Host.cid2pid.delete(cid); } Host.pid2cid.delete(d.id); E.removePlayer(Host.s, d.id); Host.changed(); },
+    'bots': () => { for (let i = 0; i < 5; i++) E.addPlayer(Host.s, { name: '봇' + (Host.s.players.filter((p) => p.isBot).length + 1), isBot: true }); Host.changed(); },
+    'start-game': () => { const r = E.startGame(Host.s, Host.getCfg()); if (!r.ok) return toast(r.msg); Host.peek = false; Host.changed(); },
+    'night': () => { E.startNight(Host.s); Host.changed(); },
+    'resolve': () => { E.resolveNight(Host.s); Host.changed(); },
+    'day': () => { E.startDay(Host.s); Host.timer.running = false; Host.timer.left = 0; Host.changed(); },
+    'mission-next': () => { const s = Host.s; const pool = E.MISSIONS.map((_, i) => i).filter((i) => i !== s.day.mission); E.setMission(s, pool[Math.floor(Math.random() * pool.length)]); Host.changed(); },
+    'mres': (d) => { E.setMissionResult(Host.s, d.v === '1'); Host.changed(); },
+    'vote': () => { E.startVote(Host.s); Host.changed(); },
+    'close-vote': () => { E.closeVote(Host.s); Host.changed(); },
+    'skip-bomb': () => { E.skipBomb(Host.s); Host.changed(); },
+    'again': () => { E.backToLobby(Host.s); Host.peek = false; Host.changed(); },
+    'qr-big': () => {
+      if (HOST_PROBLEM) return;
+      const d = document.createElement('div');
+      d.innerHTML = `<div class="modal"><div class="card center" style="max-width:none">${window.QR.toSVG(Host.joinURL(), Math.min(window.innerHeight - 200, window.innerWidth - 80, 640))}<div class="code" style="margin-top:10px">${esc(Host.code)}</div><div class="muted">화면 아무 곳이나 누르면 닫혀요</div></div></div>`;
+      d.addEventListener('click', () => d.remove());
+      document.body.appendChild(d);
+    },
+    'peek': () => { Host.peek = !Host.peek; Host.render(); },
+    'fullscreen': () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* 무시 */ } },
+    'host-quit': () => { for (const cid of Host.pid2cid.values()) Host.net.send(cid, { t: 'err', msg: '선생님이 게임을 끝냈어요.', fatal: true }); store.del('ilje-host'); if (Host.net) Host.net.destroy(); Host.s = null; Host.net = null; renderHome(); },
+    'timer': (d) => { const t = Host.timer; clearInterval(t.iv); t.running = true; t.end = Date.now() + Number(d.sec) * 1000; t.iv = setInterval(() => Host.updateTimer(), 250); Host.updateTimer(); },
+    'timer-stop': () => { const t = Host.timer; clearInterval(t.iv); t.running = false; t.left = 0; Host.updateTimer(); }
+  });
+
+  /* =====================================================
+     학생 화면
+     ===================================================== */
+  const Student = {
+    net: null, code: null, name: null, token: null, v: null, status: 'connecting', showRole: false, beatOpen: false, roleTimer: null,
+
+    joinScreen(errMsg) {
+      setNight(false);
+      const last = sstore.get('ilje-student') || {};
+      const code = params.get('code') || last.code || '';
+      app.innerHTML = `<div class="home">
+        <div class="flag">🇰🇷</div>
+        <h1 class="serif">친일파 처단 작전</h1>
+        <div class="card" style="width:min(420px,100%);display:flex;flex-direction:column;gap:12px">
+          <label><b>방 코드 (숫자 4자리)</b><input id="in-code" inputmode="numeric" maxlength="4" value="${esc(code)}" placeholder="예: 1234"></label>
+          <label><b>내 이름</b><input id="in-name" maxlength="12" value="${esc(last.name || '')}" placeholder="이름을 입력하세요"></label>
+          ${errMsg ? `<div class="warn">${esc(errMsg)}</div>` : ''}
+          <button class="primary big" data-act="join">입장하기 🚪</button>
+        </div>
+        <button class="ghost small" data-act="home">← 처음으로</button>
+      </div>`;
+      const nameIn = document.getElementById('in-name');
+      const codeIn = document.getElementById('in-code');
+      (code ? nameIn : codeIn).focus();
+      [nameIn, codeIn].forEach((el) => el.addEventListener('keydown', (e) => { if (e.key === 'Enter') ACTIONS.join(); }));
+    },
+
+    connect(code, name) {
+      this.code = code; this.name = name;
+      const last = sstore.get('ilje-student') || {};
+      this.token = last.code === code && last.token ? last.token : rid(12) + rid(12);
+      sstore.set('ilje-student', { code, name, token: this.token });
+      if (this.net) this.net.destroy();
+      this.v = null; this.status = 'connecting';
+      this.net = createClientNet(code, {
+        onStatus: (st) => {
+          this.status = st;
+          if (st === 'open') this.net.send({ t: 'join', name: this.name, token: this.token });
+          this.render();
+        },
+        onMsg: (m) => this.onMsg(m)
+      });
+      this.render();
+    },
+    onMsg(m) {
+      if (!m || typeof m !== 'object') return;
+      if (m.t === 'view') {
+        const prev = this.v ? this.v.phase : null;
+        this.v = m.v;
+        if (prev !== m.v.phase) { this.beatOpen = false; this.showNote = false; window.scrollTo(0, 0); if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) { /* 무시 */ } } }
+        this.render();
+      } else if (m.t === 'err') {
+        if (m.fatal) { if (this.net) this.net.destroy(); this.net = null; this.v = null; this.joinScreen(m.msg); } else toast(m.msg);
+      } else if (m.t === 'rejoin') {
+        this.net.send({ t: 'join', name: this.name, token: this.token });
+      }
+    },
+    act(a, target) { if (!this.net) return; this.net.send({ t: 'act', a, target }); },
+
+    targetsHTML(opts) {
+      const v = this.v;
+      let list = v.players.filter((p) => p.alive);
+      if (!opts.self) list = list.filter((p) => p.id !== v.me.id);
+      if (opts.excludeTeam && v.team) { const ids = v.team.map((t) => t.id); list = list.filter((p) => !ids.includes(p.id)); }
+      return `<div class="targets">${list.map((p) => `<button data-act="${opts.act}" data-id="${esc(p.id)}" class="${opts.sel === p.id ? 'sel' : ''}" ${opts.lock ? 'disabled' : ''}>${esc(p.name)}${p.id === v.me.id ? ' (나)' : ''}${p.kimgu ? ' 🎖️' : ''}</button>`).join('')}
+        ${opts.abstain ? `<button data-act="${opts.act}" data-id="abstain" class="abst ${opts.sel === 'abstain' ? 'sel' : ''}">🙅 기권</button>` : ''}</div>`;
+    },
+
+    roleCardHTML(force) {
+      const v = this.v; const r = v.me.role; if (!r) return '';
+      if (!force && !this.showRole) return `<div class="rolecard cover" data-act="show-role"><div class="ic">🔒</div><div class="rn">눌러서 내 역할 확인</div><div class="muted">주변 친구가 보지 않게 가리고 눌러요!</div></div>`;
+      const R = E.ROLES[r];
+      let team = '';
+      if (v.team) {
+        team = `<div class="notice secret" style="text-align:left;width:100%">🤫 우리 편 친일파<br>${v.team.map((t) => `${t.role === 'ito' ? '🎩 이토 히로부미' : '🗡️ 친일파'}: <b>${esc(t.name)}</b>${t.id === v.me.id ? ' (나)' : ''}${t.alive ? '' : ' 💀'}`).join('<br>')}</div>`;
+      }
+      let log = '';
+      if (v.spyLog && v.spyLog.length) log += `<div class="notice" style="text-align:left;width:100%">📒 나의 정체 확인 기록<br>${v.spyLog.map((x) => `${x.round}번째 밤: ${esc(x.name)} → ${x.jp ? '🗡️ 친일파!' : '🌾 친일파 아님'}`).join('<br>')}</div>`;
+      if (v.ahnLog && v.ahnLog.length) log += `<div class="notice" style="text-align:left;width:100%">📒 나의 저격 기록<br>${v.ahnLog.map((x) => `${x.round}번째 밤: ${esc(x.name)} → ${x.hit ? '🎯 명중!' : '💨 빗나감'}`).join('<br>')}</div>`;
+      return `<div class="rolecard ${R.team}" ${force ? '' : 'data-act="hide-role"'}><div class="ic">${R.icon}</div><div class="rn serif">${R.name}</div><div class="rd">${esc(R.desc)}</div>${team}${log}${force ? '' : '<div class="muted" style="font-size:.85rem">눌러서 가리기</div>'}</div>`;
+    },
+
+    render() {
+      if (!this.code) return;
+      const v = this.v;
+      const night = v && v.phase === 'night';
+      setNight(night);
+      const connOk = this.status === 'open';
+      const bar = `<div class="sbar"><span class="conn ${connOk ? '' : 'off'}"></span><span class="nm">${esc(v ? v.me.name : this.name)}</span>
+        <span class="muted" style="color:#c9b997">방 ${esc(this.code)}</span><span class="spacer"></span>
+        ${v && v.me.role && v.phase !== 'roles' ? `<button data-act="${this.showRole ? 'hide-role' : 'show-role'}">${this.showRole ? '🙈 역할 가리기' : '🔒 내 역할'}</button>` : ''}
+        <button data-act="rules">📜</button></div>`;
+      let body = '';
+      if (!v) {
+        const t = { connecting: '선생님 방에 연결하는 중…', closed: '연결이 끊겼어요. 다시 연결하는 중…', noroom: '방을 찾을 수 없어요. 방 코드를 확인하거나, 선생님이 방을 열 때까지 기다려요.', nolib: '인터넷 연결을 확인해 주세요.', open: '입장하는 중…' }[this.status] || '연결 중…';
+        body = `<div class="card center"><div style="font-size:3rem">📡</div><h2>${esc(t)}</h2></div><button class="ghost" data-act="rejoin-screen">방 코드 다시 입력하기</button>`;
+      } else {
+        if (!connOk) body += '<div class="msg bad">📡 연결이 끊겼어요. 자동으로 다시 연결하는 중…</div>';
+        body += this.bodyHTML();
+      }
+      app.innerHTML = bar + `<div class="sbody">${body}</div>`;
+    },
+
+    bodyHTML() {
+      const v = this.v; const me = v.me;
+      const msgs = (list) => `<div class="msgs">${(list || []).map((m) => `<div class="msg ${esc(m.kind)}">${esc(m.text)}</div>`).join('')}</div>`;
+      const roleBox = this.showRole && v.phase !== 'roles' ? this.roleCardHTML() : '';
+      const privateLog = () => {
+        if (!(v.phase === 'night' && v.kind === 'inv')) return '';
+        let out = '';
+        if (v.spyLog && v.spyLog.length) out += `<div class="notice">📒 지난 확인 기록<br>${v.spyLog.map((x) => `${x.round}번째 밤: ${esc(x.name)} → ${x.jp ? '🗡️ 친일파!' : '🌾 친일파 아님'}`).join('<br>')}</div>`;
+        return out;
+      };
+      const status = () => `<div class="card"><b>📋 참가자 현황 (생존 ${v.players.filter((p) => p.alive).length}명)</b><div class="chips" style="margin-top:8px">${v.players.map((p) => `<span class="chip ${p.alive ? '' : 'dead'}">${esc(p.name)}${p.role ? ' ' + roleIcon(p.role) + roleName(p.role) : ''}${p.kimgu ? ' 🎖️김구' : ''}</span>`).join('')}</div></div>`;
+      const deadBox = '<div class="card center"><div style="font-size:3rem">👻</div><h2>탈락했어요</h2><p>말하지 말고 조용히 지켜봐요 🤐<br>내 역할은 끝까지 비밀!</p></div>';
+
+      switch (v.phase) {
+        case 'lobby':
+          return `<div class="card center"><div style="font-size:3rem">✅</div><h2>입장 완료!</h2><p>선생님이 게임을 시작할 때까지 기다려 주세요.</p></div>
+            <div class="card"><b>함께하는 친구들 (${v.players.length}명)</b><div class="chips" style="margin-top:8px">${v.players.map((p) => `<span class="chip">${esc(p.name)}</span>`).join('')}</div></div>
+            <button class="ghost small" data-act="leave" data-confirm="정말 나갈까요? (한 번 더)">방에서 나가기</button>`;
+        case 'roles':
+          if (v.acked) return `<div class="card center"><div style="font-size:3rem">👍</div><h2>역할 확인 완료!</h2><p>다른 친구들이 확인할 때까지 기다려요.<br>위의 🔒 버튼으로 언제든 다시 볼 수 있어요.</p></div>${roleBox}`;
+          return `<h2>🎲 나의 역할은?</h2>${this.showRole ? this.roleCardHTML(true) : this.roleCardHTML()}
+            ${this.showRole ? '<button class="primary big" data-act="ack">확인했어요 ✔</button>' : ''}`;
+        case 'night': {
+          if (!me.alive) return deadBox + status();
+          const k = v.kind;
+          const head = {
+            jp: ['🗡️ 암살할 사람을 고르세요', '친일파 동료들과 같은 사람을 고르세요. 가장 많이 고른 사람이 암살돼요.'],
+            snipe: ['🎯 저격할 사람을 고르세요', '친일파가 맞으면 명중! 아니면 총알이 빗나가요.'],
+            inv: ['🕵️ 정체를 확인할 사람을 고르세요', '하룻밤에 한 명만, 고르면 바꿀 수 없어요.'],
+            prot: ['🩺 지켜 줄 사람을 고르세요', '친일파의 암살로부터 지켜요. 나 자신도 고를 수 있어요.'],
+            sus: ['🤔 가장 의심되는 사람을 고르세요', '아침에 백성들의 의심 순위로 공개돼요.']
+          }[k];
+          let extra = '';
+          if (k === 'jp' && v.teamVotes && v.teamVotes.length) extra = `<div class="notice secret">🤫 동료들의 선택<br>${v.teamVotes.map((x) => `${esc(x.from)} → <b>${esc(x.toName)}</b>`).join('<br>')}</div>`;
+          if (k === 'inv' && v.invResult) extra = `<div class="result ${v.invResult.jp ? 'yes' : 'no'}">${esc(v.invResult.name)} 님은 ${v.invResult.jp ? '🗡️ 친일파입니다!' : '🌾 친일파가 아닙니다.'}</div>`;
+          return `<h2>🌙 ${v.round}번째 밤</h2><div class="notice">🤫 태블릿을 손으로 가리세요!</div>
+            <h2>${head[0]}</h2><div class="muted">${head[1]}</div>${extra}
+            ${this.targetsHTML({ act: 'pick-night', self: k === 'prot', excludeTeam: k === 'jp', sel: v.mine, lock: k === 'inv' && !!v.mine })}
+            ${v.mine ? '<div class="center muted">✔ 선택 완료! 선생님이 아침을 알릴 때까지 기다려요. (바꿀 수 있어요)</div>' : ''}
+            ${roleBox}${privateLog()}`;
+        }
+        case 'morning':
+          return `<h2>🌅 ${v.round}번째 아침</h2>${msgs(v.morning.msgs)}
+            ${v.morning.susTop && v.morning.susTop.length ? `<div class="notice">🌾 백성들의 의심 순위: ${v.morning.susTop.map((x, i) => `${i + 1}위 ${esc(x.name)}`).join(' · ')}</div>` : ''}
+            ${!me.alive ? deadBox : ''}${roleBox}${privateLog()}${status()}`;
+        case 'day': {
+          let out = `<h2>☀️ ${v.round}번째 낮</h2><div class="notice">🗣️ 토론 시간! 선생님 화면을 보며 친일파를 찾아내요.</div>${msgs(v.dayLog)}`;
+          if (!me.alive) return out + deadBox + status();
+          if (!this.showNote) out += '<div class="notice" data-act="note-open" style="cursor:pointer;text-align:center">✉️ 오늘의 비밀 쪽지 (가리고 눌러서 보기)</div>';
+          else if (v.mission) out += `<div class="notice secret" data-act="note-close">🤫 친일파 비밀 미션<br><b>${esc(v.mission)}</b><br><span style="font-size:.9rem">실패하면 내일 아침 친일파 힌트가 공개돼요! (눌러서 가리기)</span></div>`;
+          else out += '<div class="notice" data-act="note-close">✉️ 당신에게 온 비밀 미션은 없어요.<br>친일파들이 선생님 화면의 미션을 몰래 하는지 잘 살펴보세요! (눌러서 가리기)</div>';
+          if (v.canReveal) out += `<div class="card"><b>🎖️ 김구의 선택</b><p>신분을 밝히면 투표권이 3표가 돼요. 단, 오늘 밤 친일파의 암살을 의원이 막을 수 없어요!</p><button class="blue big" data-act="reveal" data-confirm="정말 밝힐까요? 한 번 더 누르기">🎖️ 내가 김구다! 신분 밝히기</button></div>`;
+          if (v.canBeat) {
+            out += `<div class="card"><b>👊 김좌진 장군의 분노 (게임 중 한 번)</b><p>고른 사람은 오늘 재판 투표에 참여할 수 없어요.</p>
+              ${this.beatOpen ? this.targetsHTML({ act: 'pick-beat' }) + '<button class="ghost small" data-act="beat-close">취소</button>' : '<button class="primary" data-act="beat-open">👊 두들겨 팰 사람 고르기</button>'}</div>`;
+          }
+          return out + roleBox + privateLog() + status();
+        }
+        case 'vote': {
+          let out = `<h2>⚖️ ${v.round}번째 재판</h2>${msgs(v.dayLog)}`;
+          if (!me.alive) return out + deadBox + status();
+          if (!v.canVote) return out + '<div class="card center"><div style="font-size:3rem">🤕</div><h2>두들겨 맞아서 오늘은 투표할 수 없어요</h2></div>' + roleBox;
+          return out + `<div class="notice">친일파로 의심되는 사람에게 투표하세요.${v.weight > 1 ? ` 🎖️ 나는 <b>${v.weight}표</b>!` : ''}</div>
+            ${this.targetsHTML({ act: 'pick-vote', sel: v.myVote, abstain: true })}
+            ${v.myVote ? '<div class="center muted">✔ 투표 완료! 마감 전까지 바꿀 수 있어요.</div>' : ''}${roleBox}`;
+        }
+        case 'bomb':
+          if (v.bomber) return `<h2>💣 윤봉길의 물병 폭탄!</h2><div class="msg hint">처형당하기 전에 폭탄을 던질 사람을 한 명 고르세요. 그 사람도 함께 탈락해요!</div>${this.targetsHTML({ act: 'pick-bomb' })}`;
+          return `<h2>💣 잠깐!</h2>${msgs(v.verdict.msgs)}<div class="msg hint">윤봉길이 폭탄을 던질 사람을 고르는 중…</div>`;
+        case 'verdict':
+          return `<h2>⚖️ 재판 결과</h2>${msgs(v.verdict.msgs)}${!me.alive ? deadBox : ''}${roleBox}${privateLog()}${status()}`;
+        case 'end': {
+          const myTeam = isJPRole(me.role) ? 'jp' : 'kr';
+          const won = v.winner === myTeam;
+          return `<div class="winner ${v.winner}"><div style="font-size:3rem">${v.winner === 'kr' ? '🇰🇷' : '🗡️'}</div><h1 class="serif">${v.winner === 'kr' ? '대한제국 백성의 승리!' : '친일파의 승리…'}</h1><div style="font-size:1.3rem;font-weight:800">${won ? '🎉 우리 편이 이겼어요!' : '😢 우리 편이 졌어요'}</div></div>
+            ${this.roleCardHTML(true)}
+            <div class="card"><b>🎭 모두의 정체</b><div class="chips" style="margin-top:8px">${v.players.map((p) => `<span class="chip ${p.alive ? '' : 'dead'}">${esc(p.name)} ${roleIcon(p.role)}${roleName(p.role)}</span>`).join('')}</div></div>
+            <div class="muted center">선생님이 새 게임을 시작하면 자동으로 이어져요.</div>`;
+        }
+      }
+      return '';
+    }
+  };
+
+  Object.assign(ACTIONS, {
+    'home': () => renderHome(),
+    'join': () => {
+      const code = (document.getElementById('in-code').value || '').replace(/\D/g, '').slice(0, 4);
+      const name = E.cleanName(document.getElementById('in-name').value);
+      if (code.length !== 4) return toast('방 코드 4자리를 입력해 주세요.');
+      if (!name) return toast('이름을 입력해 주세요.');
+      Student.connect(code, name);
+    },
+    'rejoin-screen': () => { if (Student.net) Student.net.destroy(); Student.net = null; Student.code = null; Student.joinScreen(); },
+    'leave': () => { if (Student.net) { Student.net.send({ t: 'leave' }); setTimeout(() => { Student.net && Student.net.destroy(); Student.net = null; }, 300); } sstore.del('ilje-student'); Student.code = null; Student.v = null; Student.joinScreen(); },
+    'show-role': () => { Student.showRole = true; clearTimeout(Student.roleTimer); if (Student.v && Student.v.phase !== 'roles') Student.roleTimer = setTimeout(() => { Student.showRole = false; Student.render(); }, 8000); Student.render(); },
+    'hide-role': () => { Student.showRole = false; Student.render(); },
+    'ack': () => { Student.showRole = false; Student.act('ack'); },
+    'pick-night': (d) => { Student.v.mine = d.id; Student.act('night', d.id); Student.render(); },
+    'pick-vote': (d) => { Student.v.myVote = d.id; Student.act('vote', d.id); Student.render(); },
+    'pick-bomb': (d, b) => { if (!b.hasAttribute('data-armed')) { b.setAttribute('data-armed', '1'); b.textContent = '💥 ' + b.textContent + ' (한 번 더)'; return; } Student.act('bomb', d.id); },
+    'pick-beat': (d, b) => { if (!b.hasAttribute('data-armed')) { b.setAttribute('data-armed', '1'); b.textContent = '👊 ' + b.textContent + ' (한 번 더)'; return; } Student.act('beat', d.id); Student.beatOpen = false; },
+    'note-open': () => { Student.showNote = true; Student.render(); },
+    'note-close': () => { Student.showNote = false; Student.render(); },
+    'beat-open': () => { Student.beatOpen = true; Student.render(); },
+    'beat-close': () => { Student.beatOpen = false; Student.render(); },
+    'reveal': () => Student.act('reveal')
+  });
+
+  /* ---------- 시작 ---------- */
+  if (params.get('code')) {
+    const last = sstore.get('ilje-student');
+    if (last && last.code === params.get('code') && last.name) Student.connect(last.code, last.name);
+    else Student.joinScreen();
+  } else renderHome();
+})();
+
+</script>
+</body>
+</html>
